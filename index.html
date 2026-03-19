@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍재민 | Data Driven Visionary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #000000;
+            --apple-dark: #1d1d1f;
+            --apple-gray: #86868b;
+            --apple-blue: #0071e3;
+            --accent-cyan: #00f5ff;
+            --accent-purple: #bf5af2;
+            --white: #f5f5f7;
+            --glass: rgba(22, 22, 23, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--white);
+            line-height: 1.47;
+            letter-spacing: -0.022em;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 44px;
+            background: var(--glass);
+            backdrop-filter: saturate(180%) blur(20px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 12px;
+            opacity: 0.8;
+            margin: 0 20px;
+            font-weight: 400;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover { opacity: 1; }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            background: linear-gradient(to bottom, #fff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: var(--apple-gray);
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Vision Section */
+        .vision-section {
+            padding: 150px 20px;
+            background: #fff;
+            color: #000;
+            text-align: center;
+        }
+
+        .vision-section .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .vision-section h3 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.07;
+            letter-spacing: -0.005em;
+            margin-bottom: 40px;
+        }
+
+        .vision-section p {
+            font-size: 28px;
+            font-weight: 600;
+            color: #86868b;
+            line-height: 1.1;
+        }
+
+        .vision-section .highlight {
+            color: #1d1d1f;
+        }
+
+        /* Bento Grid Section */
+        .bento-section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(2, 400px);
+            gap: 20px;
+        }
+
+        .bento-card {
+            background: var(--apple-dark);
+            border-radius: 30px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bento-card:hover {
+            transform: scale(1.02);
+        }
+
+        .card-1 { grid-column: span 8; background: linear-gradient(45deg, #000, #1a1a1a); }
+        .card-2 { grid-column: span 4; background: var(--apple-blue); }
+        .card-3 { grid-column: span 4; background: #fff; color: #000; }
+        .card-4 { grid-column: span 8; background: linear-gradient(135deg, #6e40aa, #bf5af2); }
+
+        .bento-card h4 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+        .bento-card p { font-size: 17px; opacity: 0.8; }
+
+        /* Skill Bars in Bento */
+        .skill-list { margin-top: 20px; }
+        .skill-item { margin-bottom: 15px; }
+        .skill-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px; font-weight: 600; }
+        .skill-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+        .skill-fill { height: 100%; background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); }
+
+        /* Course List */
+        .course-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .course-item {
+            background: rgba(0,0,0,0.05);
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* Image Overlays */
+        .card-img {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60%;
+            height: auto;
+            opacity: 0.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 150px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 { font-size: 64px; font-weight: 700; margin-bottom: 30px; }
+
+        .btn-apple {
+            display: inline-block;
+            background: var(--apple-blue);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 980px;
+            font-size: 21px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-apple:hover {
+            background: #0077ed;
+            transform: scale(1.05);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 850px) {
+            .hero h1 { font-size: 50px; }
+            .bento-section { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .bento-card { grid-column: span 1 !important; height: 350px; }
+            .vision-section h3 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">Overview</a>
+        <a href="#">Skills</a>
+        <a href="#">Courses</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Big Data Strategist</h2>
+        <h1>홍재민</h1>
+        <p>지능데이터융합학부 - 빅데이터학과</p>
+    </section>
+
+    <section class="vision-section">
+        <div class="container">
+            <h3>Vision.</h3>
+            <p>
+                "단순한 기능 구현을 넘어, <span class="highlight">데이터와 통계</span>를 바탕으로<br>
+                비즈니스의 <span class="highlight">실질적인 가치</span>를 고민합니다."
+            </p>
+            <br>
+            <p>
+                "숫자로 상황을 분석하고, 코드로 <span class="highlight">확실한 해결책</span>을 증명하는 사람,<br>
+                홍재민입니다."
+            </p>
+        </div>
+    </section>
+
+    <section class="bento-section">
+        <div class="bento-card card-1">
+            <div>
+                <h4>Core Performance.</h4>
+                <p>데이터 분석과 모델링의 정점.</p>
+            </div>
+            <div class="skill-list">
+                <div class="skill-item">
+                    <div class="skill-label"><span>Data Analysis</span><span>95%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>ML Architecture</span><span>85%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Python & SQL</span><span>90%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-card card-2">
+            <div>
+                <h4 style="color: white;">Coursework.</h4>
+                <p style="color: rgba(255,255,255,0.8);">현재 수강 중인 강의</p>
+            </div>
+            <div style="font-size: 14px; font-weight: 700;">
+                • 회로이론<br>• 전자기학<br>• 에너지응용프로그래밍<br>• 소셜데이터분석<br>• 통계분석
+            </div>
+        </div>
+
+        <div class="bento-card card-3">
+            <div>
+                <h4>Academic Focus.</h4>
+                <div class="course-grid">
+                    <div class="course-item">Statistical Modeling</div>
+                    <div class="course-item">Business Intelligence</div>
+                    <div class="course-item">Predictive Analytics</div>
+                    <div class="course-item">Scalable Systems</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-card card-4">
+            <div>
+                <h4>Innovation.</h4>
+                <p>코드로 확실한 해결책을 증명합니다.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1551288049-bbdac8a28a1e?auto=format&fit=crop&q=80&w=1000" class="card-img" alt="Chart">
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Let's build the future.</h2>
+        <a href="mailto:jaemin@example.com" class="btn-apple">Collaborate</a>
+        <p style="margin-top: 40px; color: var(--apple-gray); font-size: 14px;">
+            © 2024 Jae Min Hong. All rights reserved.
+        </p>
+    </section>
+
+</body>
+</html>
